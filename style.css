@@ -52,7 +52,6 @@ header:hover {
     width: auto;
     display: block;
     object-fit: contain;
-    cursor: pointer;
     transition: all 0.3s ease;
 }
 
