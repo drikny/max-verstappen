@@ -10,17 +10,22 @@ document.addEventListener('keydown', (event) => {
 
 // === 3. ГЛОБАЛЬНАЯ СТАТИСТИКА ЗА ВСЮ КАРЬЕРУ ===
 Promise.all([
-    fetch('https://api.jolpi.ca/ergast/f1/drivers/max_verstappen/seasons.json?limit=1').then(r => r.json()),
-    fetch('https://api.jolpi.ca/ergast/f1/drivers/max_verstappen/results.json?limit=1').then(r => r.json()),
-    fetch('https://api.jolpi.ca/ergast/f1/drivers/max_verstappen/results/1.json?limit=1').then(r => r.json())
+    fetch('https://api.jolpi.ca/ergast/f1/drivers/max_verstappen/seasons.json?limit=1').then(r => { if (!r.ok) throw new Error(); return r.json(); }),
+    fetch('https://api.jolpi.ca/ergast/f1/drivers/max_verstappen/results.json?limit=1').then(r => { if (!r.ok) throw new Error(); return r.json(); }),
+    fetch('https://api.jolpi.ca/ergast/f1/drivers/max_verstappen/results/1.json?limit=1').then(r => { if (!r.ok) throw new Error(); return r.json(); })
 ])
     .then(([seasonsData, startsData, winsData]) => {
         document.getElementById('mv-seasons').textContent = seasonsData.MRData.total;
         document.getElementById('mv-starts').textContent = startsData.MRData.total;
         document.getElementById('mv-wins').textContent = winsData.MRData.total;
+        document.getElementById('stats-notice').textContent = '';
     })
     .catch(() => {
-        document.getElementById('mv-starts').textContent = 'Ошибка';
+        document.getElementById('mv-seasons').textContent = '—';
+        document.getElementById('mv-starts').textContent = '—';
+        document.getElementById('mv-wins').textContent = '—';
+        document.getElementById('stats-notice').textContent =
+            'Live career stats could not be loaded right now. Please try refreshing later.';
     });
 
 // === 4. ЗАПУСК И ЗАКРЫТИЕ ВСЕХ МОДАЛЬНЫХ ОКОН (КАРТИНКИ + ЭДИТ) ===
@@ -119,7 +124,12 @@ fetch('https://api.jolpi.ca/ergast/f1/current/next.json')
         setInterval(updateTimer, 1000);
     })
     .catch(() => {
-        document.getElementById('race-name').textContent = 'Schedule unavailable';
+        document.getElementById('race-name').textContent = 'Live Schedule Unavailable';
+        document.getElementById('race-circuit').textContent =
+            'Could not connect to the F1 schedule server. Please check back later.';
+        ['cd-days', 'cd-hours', 'cd-mins', 'cd-secs'].forEach((id) => {
+            document.getElementById(id).textContent = '--';
+        });
     });
 
 // === 8. КНОПКА «НАВЕРХ ↑» ===

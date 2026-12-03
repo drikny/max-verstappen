@@ -693,16 +693,16 @@ body.orange-mode footer {
 /* === ВКЛАДКИ ЭПОХ РЕГЛАМЕНТА === */
 .eras-section {
     width: 92%;
-    max-width:1400px;
+    max-width: 1400px;
     margin: 32px auto 40px;
 }
 
 .era-tabs {
-    display:flex;
-    flex-wrap:wrap;
+    display: flex;
+    flex-wrap: wrap;
     justify-content: center;
-    gap:10px;
-    margin-bottom:24px;
+    gap: 10px;
+    margin-bottom: 24px;
 }
 
 .era-btn {
@@ -712,32 +712,32 @@ body.orange-mode footer {
     font-family: Inter, sans-serif;
     font-size: 14px;
     font-weight: bold;
-    padding:10px 18px;
-    border-radius:8px;
-    cursor:pointer;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
     transition: all 0.3s ease;
 }
 
 .era-btn:hover {
-    border-color:#ff8700;
-    color:#ffffff;
+    border-color: #ff8700;
+    color: #ffffff;
 }
 
 .era-btn.active {
-    background:#e10600;
-    border-color:#e10600;
-    color:#ffffff;
+    background: #e10600;
+    border-color: #e10600;
+    color: #ffffff;
 }
 
 /* По умолчанию скрываем все блоки эпох, кроме активной */
 .era-grid {
-    display:none;
+    display: none;
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap:20px;
+    gap: 20px;
 }
 
 .era-grid.active {
-    display:flex;
+    display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 20px;
@@ -749,8 +749,9 @@ body.orange-mode footer {
         opacity: 0;
         transform: translateY(10px);
     }
+
     to {
-        opacity:1;
+        opacity: 1;
         transform: translateY(0);
     }
 }
@@ -762,55 +763,56 @@ body.orange-mode footer {
 }
 
 .car-card {
-    background:#141a29;
-    width:300px;
-    max-width:100%;
-    border:1px solid #2a3550;
+    background: #141a29;
+    width: 300px;
+    max-width: 100%;
+    border: 1px solid #2a3550;
     border-top: 3px solid #ff8700;
-    border-radius:12px;
-    padding:14px;
+    border-radius: 12px;
+    padding: 14px;
     transition: all 0.3s ease;
-    cursor:pointer;
+    cursor: pointer;
 }
 
 .car-card:hover {
     transform: translateY(-4px);
-    border-color:#e10600;
+    border-color: #e10600;
 }
+
 .car-card img {
-    width:100%;
+    width: 100%;
     aspect-ratio: 16 / 10;
-    object-fit:cover;
-    border-radius:8px;
+    object-fit: cover;
+    border-radius: 8px;
     margin-bottom: 12px;
-    display:block;
+    display: block;
 }
 
 .car-year {
     font-size: 12px;
     font-weight: bold;
-    color:#ff8700;
+    color: #ff8700;
 }
 
 .car-card h3 {
     font-family: 'Changa One', sans-serif;
     font-style: italic;
     font-size: 28px;
-    color:#ffcc00;
-    margin:4px 0;
+    color: #ffcc00;
+    margin: 4px 0;
 }
 
 .car-card p {
-    font-size:14px;
-    color:#b0b8c8;
-    line-height:1.4;
+    font-size: 14px;
+    color: #b0b8c8;
+    line-height: 1.4;
 }
 
 /* Тема Orange Army */
 body.orange-mode .era-btn,
 body.orange-mode .car-card {
-    background:#1d1108;
-    border-color:#ff6b00;
+    background: #1d1108;
+    border-color: #ff6b00;
 }
 
 body.orange-mode .era-btn.active {
@@ -926,4 +928,11 @@ body.orange-mode .era-btn.active {
     .side-nav ul li:nth-child(-n+3) {
         display: block;
     }
+}
+
+.api-notice {
+    font-size: 13px;
+    color: #ff8700;
+    text-align: center;
+    margin-top: 4px;
 }
