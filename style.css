@@ -783,7 +783,7 @@ body.orange-mode footer {
 
 /* === ВКЛАДКИ ЭПОХ РЕГЛАМЕНТА === */
 .eras-section {
-    width: 92%;
+    width: 94%;
     max-width: 1400px;
     margin: 32px auto 40px;
 }
@@ -823,15 +823,15 @@ body.orange-mode footer {
 /* По умолчанию скрываем все блоки эпох, кроме активной */
 .era-grid {
     display: none;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+    gap: 16px;
 }
 
 .era-grid.active {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 20px;
+    gap: 16px;
     animation: eraFade 0.35s ease;
 }
 
@@ -849,13 +849,13 @@ body.orange-mode footer {
 
 @media only screen and (min-width: 769px) {
     .eras-section {
-        min-height: 620px;
+        min-height: 430px;
     }
 }
 
 .car-card {
     background: #141a29;
-    width: 300px;
+    width: 255px;
     max-width: 100%;
     border: 1px solid #2a3550;
     border-top: 3px solid #ff8700;
