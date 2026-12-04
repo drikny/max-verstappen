@@ -75,29 +75,26 @@
             <h2 class="section-title">GALLERY</h2>
             <div class="portfolio-box">
                 <ul>
-                    <li>
-                        <a href="#modal1">
-                            <div class="img-wrap">
-                                <img src="Photo/maxverstappen.jpeg" alt="Max Verstappen">
-                            </div>
-                            <strong>Max</strong>
-                        </a>
+                    <li class="album-card" data-album="max">
+                        <div class="img-wrap">
+                            <img src="Photo/maxverstappen.jpeg" alt="Max Verstappen">
+                            <span class="album-badge"></span>
+                        </div>
+                        <strong>Max</strong>
                     </li>
-                    <li>
-                        <a href="#modal2">
-                            <div class="img-wrap">
-                                <img src="Photo/verstappenhelmet.jpeg" alt="Max Verstappen">
-                            </div>
-                            <strong>Helmet</strong>
-                        </a>
+                    <li class="album-card" data-album="helmets">
+                        <div class="img-wrap">
+                            <img src="Photo/verstappenhelmet.jpg" alt="Helmets">
+                            <span class="album-badge"></span>
+                        </div>
+                        <strong>Helmets</strong>
                     </li>
-                    <li>
-                        <a href="#modal3">
-                            <div class="img-wrap">
-                                <img src="Photo/Безназвания.jpeg" alt="Max Verstappen">
-                            </div>
-                            <strong>Rising Trophy</strong>
-                        </a>
+                    <li class="album-card" data-album="trophies">
+                        <div class="img-wrap">
+                            <img src="Photo/Безназвания.jpg" alt="Iconic Trophies">
+                            <span class="album-badge"></span>
+                        </div>
+                        <strong>Iconic Trophies</strong>
                     </li>
                 </ul>
 
@@ -116,7 +113,7 @@
                 <div id="modal3" class="modal">
                     <div class="modal-content">
                         <a href="#close" class="close-btn">✕</a>
-                        <img src="Photo/Безназвания.jpeg" alt="Rising Trophy">
+                        <img src="Photo/Безназвания.jpeg" alt="Iconic Trophy">
                     </div>
                 </div>
                 <div id="modal-edit" class="modal">
@@ -249,7 +246,9 @@
                         <div id="modal-car-era" class="modal-car-era"></div>
                         <div class="modal-img-wrap">
                             <button id="modal-prev" class="modal-nav" type="button">❮</button>
-                            <img id="modal-car-img" src="" alt="Car preview">
+                            <div class="modal-stage">
+                                <img id="modal-car-img" src="" alt="Car preview">
+                            </div>
                             <button id="modal-next" class="modal-nav" type="button">❯</button>
                         </div>
                         <div class="modal-car-info">
@@ -257,6 +256,7 @@
                             <h3 id="modal-car-title"></h3>
                             <p id="modal-car-desc"></p>
                         </div>
+                        <div id="modal-dots" class="modal-dots"></div>
                     </div>
                 </div>
 

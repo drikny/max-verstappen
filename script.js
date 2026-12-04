@@ -164,56 +164,132 @@ eraButtons.forEach((btn) => {
     });
 });
 
-// === МОДАЛЬНОЕ ОКНО МАШИН СО СТРЕЛКАМИ И ЭПОХОЙ ===
-const allCarCards = Array.from(document.querySelectorAll('.car-card'));
+// === УНИВЕРСАЛЬНЫЙ ПРОСМОТРЩИК (АЛЬБОМЫ ГАЛЕРЕИ + БОЛИДЫ ПО ЭПОХАМ) ===
+const galleryAlbums = {
+    max: [
+        { src: 'Photo/maxverstappen.jpeg', era: 'GALLERY · MAX', year: 'Oracle Red Bull Racing', title: 'Max Verstappen', desc: 'Four-time Formula 1 World Champion.' },
+        { src: 'Photo/max2.jpg', era: 'GALLERY · MAX', year: 'Race Weekend', title: 'Focus Mode', desc: 'Known for unmatched consistency and race pace.' },
+        { src: 'Photo/max3.jpg', era: 'GALLERY · MAX', year: 'Victory Celebration', title: 'Simply Lovely', desc: 'Celebrating World Championship with the team.' }
+    ],
+    helmets: [
+        { src: 'Photo/verstappenhelmet.jpg', era: 'GALLERY · HELMETS', year: 'World Champion Edition', title: 'Lion', desc: 'Signature champion design with the Dutch Lion on top.' },
+        { src: 'Photo/helmet_orange.jpg', era: 'GALLERY · HELMETS', year: 'Dutch GP Special', title: 'Orange Army', desc: 'Bright orange tribute helmet for home fans at Zandvoort.' },
+        { src: 'Photo/helmet_3.jpg', era: 'GALLERY · HELMETS', year: 'Special Livery', title: 'Race Special', desc: 'One-off design created for an iconic circuit.' },
+        { src: 'Photo/helmet_4.jpeg', era: 'GALLERY · HELMETS', year: '2026 Season', title: 'New Era Helmet', desc: 'Updated design featuring his iconic number 3.' }
+    ],
+    trophies: [
+        { src: 'Photo/Безназвания.jpg', era: 'GALLERY · ICONIC TROPHIES', year: 'Career Milestone', title: 'Rising Trophy', desc: 'One of dozens of Grand Prix trophies won with Red Bull.' },
+        { src: 'Photo/trophy_spain.jpg', era: 'GALLERY · ICONIC TROPHIES', year: '2016 · Spanish GP', title: 'First F1 Victory', desc: 'Became the youngest race winner in Formula 1 history at age 18.' },
+        { src: 'Photo/trophy_2021.jpg', era: 'GALLERY · ICONIC TROPHIES', year: '2021 · World Championship', title: 'First World Title', desc: 'Clinched his maiden Drivers\' Championship after an intense season.' },
+        { src: 'Photo/trophy_monaco.jpg', era: 'GALLERY · ICONIC TROPHIES', year: 'Monaco Grand Prix', title: 'Crown Jewel of F1', desc: 'Victory on the most prestigious street circuit in motorsport.' }
+    ]
+};
+
 const carModalImg = document.getElementById('modal-car-img');
 const carModalEra = document.getElementById('modal-car-era');
 const carModalYear = document.getElementById('modal-car-year');
 const carModalTitle = document.getElementById('modal-car-title');
 const carModalDesc = document.getElementById('modal-car-desc');
+const modalDots = document.getElementById('modal-dots');
 const modalPrev = document.getElementById('modal-prev');
 const modalNext = document.getElementById('modal-next');
-let currentCarIndex = 0;
 
-function showCar(index, animate = true) {
-    currentCarIndex = (index + allCarCards.length) % allCarCards.length;
-    const card = allCarCards[currentCarIndex];
+let viewerItems = [];
+let viewerIndex = 0;
 
-    const gridId = card.closest('.era-grid').id;
-    const eraBtn = document.querySelector(`.era-btn[data-era="${gridId}"]`);
+function renderDots() {
+    modalDots.innerHTML = '';
+    // Если в эпохе всего 1 машина (2026), прячем стрелки и точки
+    const single = viewerItems.length <= 1;
+    modalPrev.style.visibility = single ? 'hidden' : 'visible';
+    modalNext.style.visibility = single ? 'hidden' : 'visible';
+    if (single) return;
 
-    const applyContent = () => {
-        carModalImg.src = card.querySelector('img').src;
-        carModalImg.alt = card.querySelector('img').alt;
-        carModalEra.textContent = eraBtn ? eraBtn.textContent : '';
-        carModalYear.textContent = card.querySelector('.car-year').textContent;
-        carModalTitle.textContent = card.querySelector('h3').textContent;
-        carModalDesc.textContent = card.querySelector('p').textContent;
-        carModalImg.style.opacity = '1';
+    viewerItems.forEach((_, idx) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'modal-dot' + (idx === viewerIndex ? ' active' : '');
+        dot.addEventListener('click', () => showViewerItem(idx));
+        modalDots.appendChild(dot);
+    });
+}
+
+function showViewerItem(index, animate = true) {
+    viewerIndex = (index + viewerItems.length) % viewerItems.length;
+    const item = viewerItems[viewerIndex];
+
+    const apply = () => {
+        carModalImg.src = item.src;
+        carModalImg.alt = item.title;
+        carModalEra.textContent = item.era;
+        carModalYear.textContent = item.year;
+        carModalTitle.textContent = item.title;
+        carModalDesc.textContent = item.desc;
+        renderDots();
+        carModalImg.classList.remove('fade-out');
     };
 
     if (animate) {
-        carModalImg.style.opacity = '0';
-        setTimeout(applyContent, 150);
+        carModalImg.classList.add('fade-out');
+        setTimeout(apply, 200);
     } else {
-        applyContent();
+        apply();
     }
 }
 
-allCarCards.forEach((card, index) => {
+function openViewer(items, startIndex) {
+    viewerItems = items;
+    showViewerItem(startIndex, false);
+    window.location.hash = 'modal-car';
+}
+
+// 1. Клик по альбомам в GALLERY
+document.querySelectorAll('.album-card').forEach((card) => {
     card.addEventListener('click', () => {
-        showCar(index, false);
-        window.location.hash = 'modal-car';
+        const album = galleryAlbums[card.dataset.album];
+        if (album) openViewer(album, 0);
     });
 });
 
-if (modalPrev) modalPrev.addEventListener('click', () => showCar(currentCarIndex - 1));
-if (modalNext) modalNext.addEventListener('click', () => showCar(currentCarIndex + 1));
+// 2. Клик по машинам в THE MACHINES (открывает машины текущей эпохи)
+document.querySelectorAll('.era-grid').forEach((grid) => {
+    const eraBtn = document.querySelector(`.era-btn[data-era="${grid.id}"]`);
+    const eraName = eraBtn ? eraBtn.textContent : '';
+    const cards = Array.from(grid.querySelectorAll('.car-card'));
 
-// Листание стрелками ← и → на клавиатуре, пока открыто окно
+    const eraItems = cards.map((c) => ({
+        src: c.querySelector('img').src,
+        era: eraName,
+        year: c.querySelector('.car-year').textContent,
+        title: c.querySelector('h3').textContent,
+        desc: c.querySelector('p').textContent
+    }));
+
+    cards.forEach((card, idx) => {
+        card.addEventListener('click', () => openViewer(eraItems, idx));
+    });
+});
+
+if (modalPrev) modalPrev.addEventListener('click', () => showViewerItem(viewerIndex - 1));
+if (modalNext) modalNext.addEventListener('click', () => showViewerItem(viewerIndex + 1));
+
 document.addEventListener('keydown', (event) => {
-    if (window.location.hash === '#modal-car') {
-        if (event.key === 'ArrowLeft') showCar(currentCarIndex - 1);
-        if (event.key === 'ArrowRight') showCar(currentCarIndex + 1);
+    if (window.location.hash === '#modal-car' && viewerItems.length > 1) {
+        if (event.key === 'ArrowLeft') showViewerItem(viewerIndex - 1);
+        if (event.key === 'ArrowRight') showViewerItem(viewerIndex + 1);
     }
+});
+
+// 1. Клик по альбомам в GALLERY + автоподсчёт фото на бейдже
+document.querySelectorAll('.album-card').forEach((card) => {
+    const album = galleryAlbums[card.dataset.album];
+    const badge = card.querySelector('.album-badge');
+
+    if (album && badge) {
+        badge.textContent = `${album.length} ${album.length === 1 ? 'photo' : 'photos'}`;
+    }
+
+    card.addEventListener('click', () => {
+        if (album) openViewer(album, 0);
+    });
 });
