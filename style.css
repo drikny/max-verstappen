@@ -615,6 +615,8 @@ body.orange-mode .modal-nav:hover {
 /* === КНОПКА СМЕНЫ ТЕМЫ В ШАПКЕ === */
 #theme-btn {
     background: transparent;
+    width: 155px;
+    text-align: center;
     border: 2px solid #ff8700;
     color: #ffffff;
     font-family: Inter, sans-serif;
@@ -926,6 +928,7 @@ body.orange-mode .era-btn.active {
     }
 
     #theme-btn {
+        width: 125px;
         font-size: 12px;
         padding: 5px 10px;
     }
