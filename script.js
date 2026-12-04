@@ -167,15 +167,15 @@ eraButtons.forEach((btn) => {
 // === УНИВЕРСАЛЬНЫЙ ПРОСМОТРЩИК (АЛЬБОМЫ ГАЛЕРЕИ + БОЛИДЫ ПО ЭПОХАМ) ===
 const galleryAlbums = {
     max: [
-        { src: 'Photo/maxverstappen.jpeg', era: 'GALLERY · MAX', year: 'Oracle Red Bull Racing', title: 'Max Verstappen', desc: 'Four-time Formula 1 World Champion.' },
+        { src: 'Photo/maxverstappen.jpg', era: 'GALLERY · MAX', year: 'Oracle Red Bull Racing', title: 'Max Verstappen', desc: 'Four-time Formula 1 World Champion.' },
         { src: 'Photo/max2.jpg', era: 'GALLERY · MAX', year: 'Race Weekend', title: 'Focus Mode', desc: 'Known for unmatched consistency and race pace.' },
         { src: 'Photo/max3.jpg', era: 'GALLERY · MAX', year: 'Victory Celebration', title: 'Simply Lovely', desc: 'Celebrating World Championship with the team.' }
     ],
     helmets: [
         { src: 'Photo/verstappenhelmet.jpg', era: 'GALLERY · HELMETS', year: 'World Champion Edition', title: 'Lion', desc: 'Signature champion design with the Dutch Lion on top.' },
-        { src: 'Photo/helmet_orange.jpg', era: 'GALLERY · HELMETS', year: 'Dutch GP Special', title: 'Orange Army', desc: 'Bright orange tribute helmet for home fans at Zandvoort.' },
-        { src: 'Photo/helmet_3.jpg', era: 'GALLERY · HELMETS', year: 'Special Livery', title: 'Race Special', desc: 'One-off design created for an iconic circuit.' },
-        { src: 'Photo/helmet_4.jpeg', era: 'GALLERY · HELMETS', year: '2026 Season', title: 'New Era Helmet', desc: 'Updated design featuring his iconic number 3.' }
+        { src: 'Photo/helmet_orange.avif', era: 'GALLERY · HELMETS', year: 'Dutch Special', title: 'Orange Army', desc: 'Bright orange tribute helmet for Dutch fans.' },
+        { src: 'Photo/helmet_3.jpg', era: 'GALLERY · HELMETS', year: 'Special Livery', title: 'Special', desc: 'One-off design created in 2022 for a Mexico, Brasil and Abu Dhabi Grand Prix.' },
+        { src: 'Photo/helmet_4.jpg', era: 'GALLERY · HELMETS', year: '2026 Season', title: 'New Era Helmet', desc: 'Updated design featuring his iconic number 3.' }
     ],
     trophies: [
         { src: 'Photo/Безназвания.jpg', era: 'GALLERY · ICONIC TROPHIES', year: 'Career Milestone', title: 'Rising Trophy', desc: 'One of dozens of Grand Prix trophies won with Red Bull.' },
@@ -241,8 +241,10 @@ function showViewerItem(index, animate = true) {
     }
 }
 
-function openViewer(items, startIndex) {
+function openViewer(items, startIndex, isGallery = false) {
     viewerItems = items;
+    document.getElementById('modal-car').classList.toggle('is-gallery', isGallery);
+    
     items.forEach((item) => {
         const preload = new Image();
         preload.src = item.src;
@@ -255,7 +257,7 @@ function openViewer(items, startIndex) {
 document.querySelectorAll('.album-card').forEach((card) => {
     card.addEventListener('click', () => {
         const album = galleryAlbums[card.dataset.album];
-        if (album) openViewer(album, 0);
+        if (album) openViewer(album, 0, true);
     });
 });
 
