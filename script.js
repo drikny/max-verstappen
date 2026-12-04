@@ -219,14 +219,18 @@ function showViewerItem(index, animate = true) {
     const item = viewerItems[viewerIndex];
 
     const apply = () => {
-        carModalImg.src = item.src;
-        carModalImg.alt = item.title;
-        carModalEra.textContent = item.era;
-        carModalYear.textContent = item.year;
-        carModalTitle.textContent = item.title;
-        carModalDesc.textContent = item.desc;
-        renderDots();
-        carModalImg.classList.remove('fade-out');
+        const loader = new Image();
+        loader.onload = () => {
+            carModalImg.src = item.src;
+            carModalImg.alt = item.title;
+            carModalEra.textContent = item.era;
+            carModalYear.textContent = item.year;
+            carModalTitle.textContent = item.title;
+            carModalDesc.textContent = item.desc;
+            renderDots();
+            carModalImg.classList.remove('fade-out');
+        };
+        loader.src = item.src;
     };
 
     if (animate) {
@@ -239,6 +243,10 @@ function showViewerItem(index, animate = true) {
 
 function openViewer(items, startIndex) {
     viewerItems = items;
+    items.forEach((item) => {
+        const preload = new Image();
+        preload.src = item.src;
+    });
     showViewerItem(startIndex, false);
     window.location.hash = 'modal-car';
 }
